@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Simple Calculator – fast, offline, installable</title>
+<meta name="description" content="A clean, fast calculator for everyday sums. Works offline and installs on your phone like an app.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://babatundeawo.github.io/simple-calculator/">
+<meta name="theme-color" content="#e9edf2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simple Calculator">
+<meta property="og:description" content="Everyday sums, done fast. Works offline and installs like an app.">
+<meta property="og:url" content="https://babatundeawo.github.io/simple-calculator/">
+<meta property="og:image" content="https://babatundeawo.github.io/simple-calculator/icons/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Calculator">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Simple Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://babatundeawo.github.io/simple-calculator/"}</script>
+</head>
+<body>
+<a class="skip" href="#keys">Skip to keypad</a>
+<header class="bar">
+  <h1>Calculator</h1>
+  <div class="bar-actions">
+    <button id="install" class="chip" hidden>Install app</button>
+    <button id="theme" class="icon" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button>
+    <button id="tape-btn" class="icon" aria-label="Show history" aria-expanded="false" aria-controls="tape"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</header>
+<main>
+  <section class="calc" aria-label="Calculator">
+    <aside id="tape" class="tape" hidden aria-label="History">
+      <div class="tape-head"><span>History</span><button id="tape-clear" class="link">Clear history</button></div>
+      <ol id="tape-list"></ol>
+      <p id="tape-empty">Your sums appear here. Tap a result to reuse it.</p>
+    </aside>
+    <div class="lcd">
+      <div id="expr" class="expr" aria-hidden="true"></div>
+      <div id="out" class="out" role="status" aria-live="polite" aria-atomic="true">0</div>
+      <button id="copy" class="link" aria-label="Copy result">Copy</button>
+    </div>
+    <div id="keys" class="keys">
+      <button class="k fn" data-a="clear">AC</button>
+      <button class="k fn" data-a="sign" aria-label="Plus or minus">±</button>
+      <button class="k fn" data-a="pct" aria-label="Percent">%</button>
+      <button class="k op" data-o="/" aria-label="Divide">÷</button>
+      <button class="k" data-d="7">7</button><button class="k" data-d="8">8</button><button class="k" data-d="9">9</button>
+      <button class="k op" data-o="*" aria-label="Multiply">×</button>
+      <button class="k" data-d="4">4</button><button class="k" data-d="5">5</button><button class="k" data-d="6">6</button>
+      <button class="k op" data-o="-" aria-label="Subtract">−</button>
+      <button class="k" data-d="1">1</button><button class="k" data-d="2">2</button><button class="k" data-d="3">3</button>
+      <button class="k op" data-o="+" aria-label="Add">+</button>
+      <button class="k" data-d="0">0</button>
+      <button class="k" data-a="dot" aria-label="Decimal point">.</button>
+      <button class="k fn" data-a="back" aria-label="Delete last digit">⌫</button>
+      <button class="k eq" data-a="eq" aria-label="Equals">=</button>
+    </div>
+  </section>
+  <p class="hint">Keyboard works too: digits, + − × ÷, Enter, Backspace, Esc.</p>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="update" class="toast update" hidden>New version ready. <button id="refresh" class="link">Refresh</button></div>
+<dialog id="ios">
+  <h2>Add to Home Screen</h2>
+  <ol><li>Tap the <strong>Share</strong> button in Safari.</li><li>Scroll down and tap <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>.</li></ol>
+  <form method="dialog"><button class="chip">Got it</button></form>
+</dialog>
+<noscript><p class="hint">This calculator needs JavaScript to work.</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://babatundeawo.github.io/simple-calculator/sitemap.xml
