@@ -33,7 +33,7 @@ jobs:
           cp index.html offline.html 404.html sw.js app.js styles.css theme.js manifest.webmanifest favicon.svg favicon.ico robots.txt sitemap.xml _site/
           cp -r icons _site/icons
           touch _site/.nojekyll
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deployment
